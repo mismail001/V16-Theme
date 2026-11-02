@@ -441,6 +441,26 @@ def set_user_pref(field, value):
     return {"ok": True, "field": field, "value": value}
 
 
+# The languages the user menu switches between; anything else is refused.
+SWITCHABLE_LANGUAGES = ("ar", "en")
+
+
+@frappe.whitelist()
+def set_user_language(lang):
+    """Save the session user's language, for the user menu's switch row."""
+    user = frappe.session.user
+    if not user or user == "Guest":
+        frappe.throw(frappe._("Login required"), frappe.PermissionError)
+    if lang not in SWITCHABLE_LANGUAGES:
+        frappe.throw(frappe._("Language not allowed: {0}").format(lang))
+
+    frappe.db.set_value("User", user, "language", lang)
+    # The boot carries the language and its translations, so the next load
+    # must not come from a cached boot.
+    frappe.clear_cache(user=user)
+    return {"ok": True, "lang": lang}
+
+
 # What Custom Colors can pick from, and the fallbacks any theme can use.
 GENERIC_BACKDROPS = ("aurora", "mesh", "grain", "facets", "silk", "none")
 

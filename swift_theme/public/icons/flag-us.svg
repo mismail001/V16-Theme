@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900">
+  <rect width="7410" height="3900" fill="#b22234"/>
+  <path d="M0 450h7410m0 600H0m0 600h7410m0 600H0m0 600h7410m0 600H0" stroke="#fff" stroke-width="300"/>
+  <rect width="2964" height="2100" fill="#3c3b6e"/>
+  <g fill="#fff">
+    <g id="r">
+      <circle cx="247" cy="210" r="80"/><circle cx="741" cy="210" r="80"/><circle cx="1235" cy="210" r="80"/>
+      <circle cx="1729" cy="210" r="80"/><circle cx="2223" cy="210" r="80"/><circle cx="2717" cy="210" r="80"/>
+      <circle cx="494" cy="420" r="80"/><circle cx="988" cy="420" r="80"/><circle cx="1482" cy="420" r="80"/>
+      <circle cx="1976" cy="420" r="80"/><circle cx="2470" cy="420" r="80"/>
+    </g>
+    <use href="#r" y="420"/><use href="#r" y="840"/><use href="#r" y="1260"/>
+    <circle cx="247" cy="1890" r="80"/><circle cx="741" cy="1890" r="80"/><circle cx="1235" cy="1890" r="80"/>
+    <circle cx="1729" cy="1890" r="80"/><circle cx="2223" cy="1890" r="80"/><circle cx="2717" cy="1890" r="80"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">
+  <rect width="30" height="20" fill="#006c35"/>
+  <!-- the Shahada, simplified to a script stroke at menu size -->
+  <path d="M7 8.2c1-.9 1.6.6 2.6-.3s1.4.7 2.5-.2 1.5.6 2.6-.3 1.4.7 2.5-.2 1.5.6 2.6-.3 1.4.7 2.5-.3" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M8.5 6.2v2.4M13 5.8v2.6M17.5 5.8v2.6M21.5 6.2v2.2" stroke="#fff" stroke-width=".8" stroke-linecap="round"/>
+  <!-- the sword -->
+  <path d="M7.5 13.2h14.5l1.3.6-1.3.6H7.5z" fill="#fff"/>
+  <path d="M9.2 12.3v2.8" stroke="#fff" stroke-width=".9" stroke-linecap="round"/>
+  <path d="M6.6 13.8h1.6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
