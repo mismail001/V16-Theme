@@ -1,3 +1,6 @@
+import json
+import os
+
 import frappe
 
 from swift_theme.swift_theme.doctype.swift_theme_settings.swift_theme_settings import (
@@ -95,6 +98,7 @@ SETTINGS_DEFAULTS = {
 
 def after_install():
     _ensure_user_fields()
+    _apply_install_defaults()
     _seed_settings()
     # Frappe's own install flow commits after this hook, but not every caller
     # does — bench, new-site and a hosted provisioner each drive it differently.
@@ -150,6 +154,32 @@ def _ensure_user_fields():
             doc["default"] = default
         frappe.get_doc(doc).insert(ignore_permissions=True)
         insert_after = fieldname
+
+
+# The full Swift Theme Settings exported from a configured site, applied once
+# on first install. Unlike SETTINGS_DEFAULTS it overwrites, so it never runs
+# from after_migrate. Image fields are left out: they point at uploaded files
+# that a fresh site does not have.
+INSTALL_DEFAULTS_PATH = os.path.join(os.path.dirname(__file__), "default_settings.json")
+
+
+def _apply_install_defaults():
+    if not frappe.db.exists("DocType", "Swift Theme Settings"):
+        return
+    if not os.path.exists(INSTALL_DEFAULTS_PATH):
+        return
+
+    with open(INSTALL_DEFAULTS_PATH, encoding="utf-8") as f:
+        defaults = json.load(f)
+
+    settings = frappe.get_single("Swift Theme Settings")
+    for fieldname, value in defaults.items():
+        if settings.meta.has_field(fieldname):
+            settings.set(fieldname, value)
+
+    _repair_stale_selects(settings)
+    settings.flags.ignore_permissions = True
+    settings.save(ignore_permissions=True)
 
 
 def _seed_settings():
