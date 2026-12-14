@@ -19,6 +19,8 @@ import "./swift-palette.js";
 import "./swift-calendar.js";
 import "./swift-orgchart.js";
 import "./swift-sidebar.js";
+// Apps tile in the dock: pick an app, see its modules, open one in the sidebar.
+import "./swift-dock-apps.js";
 import "./swift-sidebar-counts.js";
 import "./swift-workspace-icons.js";
 import "./swift-desktop-icons.js";

@@ -1098,3 +1098,12 @@ msgstr "نجاح"
 msgid "{0} records"
 msgstr "{0} سجل"
 
+
+#: swift_theme/public/js/swift-dock-apps.js:51
+#: swift_theme/public/js/swift-dock-apps.js:72
+msgid "Apps"
+msgstr "التطبيقات"
+
+#: swift_theme/public/js/swift-dock-apps.js:72
+msgid "Back to modules"
+msgstr "العودة إلى الوحدات"

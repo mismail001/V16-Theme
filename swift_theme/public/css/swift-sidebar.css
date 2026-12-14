@@ -1034,3 +1034,24 @@ body.desktop-page .icon-container.swift-ws-tile .icon {
   height: 28px;
   fill: none;
 }
+
+/* App picker in the dock (swift-dock-apps.js): an "Apps" tile under the
+   logo, ruled off from the list below it, which shows either the apps or
+   the picked app's modules. */
+.dock .swift-dock-apps {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--spacing) * 2) 0;
+  border-bottom: 1px solid var(--outline-gray-1);
+}
+.dock .swift-dock-apps + .dock-items {
+  padding-top: calc(var(--spacing) * 2);
+}
+.dock .swift-dock-app img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: var(--radius-2, 6px);
+}
